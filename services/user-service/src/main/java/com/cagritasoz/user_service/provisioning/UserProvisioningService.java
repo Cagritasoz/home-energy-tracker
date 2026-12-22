@@ -91,7 +91,10 @@ public class UserProvisioningService {
 
         String email = token.getClaimAsString("email");
 
-        // Defensive checks, in theory these checks should never throw because of Keycloak handling them.
+        // A new row needs an email that Keycloak has verified, and this is the only place that checks it: the two 403s below
+        // are real answers, not safety nets. The realm's verifyEmail keeps an unverified user from logging in, but a token can
+        // still arrive without the claim or with email_verified false, for example for a user created through the admin API
+        // with emailVerified false, or from a client that did not ask for the email scope.
         if(email == null || email.isBlank()) {
 
             throw new MissingIdentityClaimException("email");
