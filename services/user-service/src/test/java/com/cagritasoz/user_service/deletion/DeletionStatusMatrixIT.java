@@ -32,13 +32,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // the real provisioning interceptor, the real services and a real Postgres. A row is put into each status by hand
 // (the jobs that normally do it arrive in later steps), one customer route is called with a valid token, and the
 // answer, the event written and the status the row ends in are all checked against the table in the design doc.
-@SpringBootTest(properties = {
-        "app.outbox.relay.interval-ms=86400000",
-        "app.user.deletion.promoter.interval-ms=86400000",
-        "app.user.deletion.keycloak.interval-ms=86400000",
-        "app.keycloak.admin.client-secret=test-secret",
-        "app.outbox.purge.cron=-"
-})
+@SpringBootTest(properties = "app.keycloak.admin.client-secret=test-secret")
 @AutoConfigureMockMvc
 @Import(PostgresTestContainerConfig.class)
 class DeletionStatusMatrixIT {

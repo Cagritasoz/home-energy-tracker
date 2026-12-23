@@ -162,6 +162,11 @@ management:
         include: health
 
 app:
+  # Whether Spring's scheduler runs the @Scheduled jobs (SchedulingConfig). Always on in the application; a test context
+  # that needs no job switches it off, because a job whose interval is only very long still runs once at start-up.
+  scheduling:
+    enabled: true
+
   kafka:
     # The identity of each producer of the service; everything else about them is spring.kafka.producer.* above. The
     # client id names a producer's metrics and shows in the broker's logs and quotas, so two producers must not share one.

@@ -31,13 +31,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(properties = {
-        "app.outbox.relay.interval-ms=86400000",
-        "app.user.deletion.promoter.interval-ms=86400000",
-        "app.user.deletion.keycloak.interval-ms=86400000",
-        "app.keycloak.admin.client-secret=test-secret",
-        "app.outbox.purge.cron=-"
-})
+@SpringBootTest(properties = "app.keycloak.admin.client-secret=test-secret")
 @AutoConfigureMockMvc
 @Import(PostgresTestContainerConfig.class)
 class SecurityFlowIT {

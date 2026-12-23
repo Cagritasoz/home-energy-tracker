@@ -44,10 +44,6 @@ import static org.mockito.Mockito.verify;
 @SpringBootTest(properties = {
         "app.user.deletion.ack-consumer.enabled=true",
         "app.user.deletion.required-participants=devices",
-        "app.outbox.relay.interval-ms=86400000",
-        "app.outbox.purge.cron=-",
-        "app.user.deletion.promoter.interval-ms=86400000",
-        "app.user.deletion.keycloak.interval-ms=86400000",
         "app.keycloak.admin.client-secret=consumer-test-secret"
 })
 @Import({PostgresTestContainerConfig.class, KafkaTestContainerConfig.class})

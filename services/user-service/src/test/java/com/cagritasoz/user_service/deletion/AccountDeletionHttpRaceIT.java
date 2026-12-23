@@ -40,13 +40,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // is staged here (DeletionRequestConcurrencyIT stages the same races deterministically at the service level): which
 // request wins is up to the scheduler, so the test repeats the race for many users and asserts what must hold whichever
 // way each one went - the answers allowed, the events written and their order, and the status the row ends in.
-@SpringBootTest(properties = {
-        "app.outbox.relay.interval-ms=86400000",
-        "app.user.deletion.promoter.interval-ms=86400000",
-        "app.user.deletion.keycloak.interval-ms=86400000",
-        "app.keycloak.admin.client-secret=test-secret",
-        "app.outbox.purge.cron=-"
-})
+@SpringBootTest(properties = "app.keycloak.admin.client-secret=test-secret")
 @AutoConfigureMockMvc
 @Import(PostgresTestContainerConfig.class)
 class AccountDeletionHttpRaceIT {
