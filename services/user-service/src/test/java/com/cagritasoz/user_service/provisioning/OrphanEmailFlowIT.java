@@ -43,6 +43,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // is valid, Keycloak is a WireMock server, the database is a real Postgres, and the real promoter (every 200 ms) is what
 // eventually frees the address.
 @SpringBootTest(properties = {
+        "app.scheduling.enabled=true",
         "app.outbox.relay.interval-ms=86400000",
         "app.outbox.purge.cron=-",
         "app.user.deletion.promoter.interval-ms=200",

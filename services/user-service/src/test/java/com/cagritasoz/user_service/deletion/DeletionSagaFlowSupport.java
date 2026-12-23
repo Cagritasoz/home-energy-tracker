@@ -39,6 +39,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // closed after each class: a cached context would keep these fast jobs running against the shared database while
 // other classes run.
 @SpringBootTest(properties = {
+        "app.scheduling.enabled=true",
         "app.outbox.purge.cron=-",
         "app.user.deletion.grace=2s",
         "app.user.deletion.promoter.interval-ms=200",

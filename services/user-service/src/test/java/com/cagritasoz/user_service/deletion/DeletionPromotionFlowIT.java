@@ -33,6 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 // test does not wait minutes; the required participants come from the property, which also proves the
 // comma-separated list binds into the service.
 @SpringBootTest(properties = {
+        "app.scheduling.enabled=true",
         "app.outbox.relay.interval-ms=86400000",
         "app.outbox.purge.cron=-",
         "app.user.deletion.grace=2s",
